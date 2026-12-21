@@ -7,7 +7,7 @@ A zero-dependency, single-file interactive GRC dashboard built with pure HTML5, 
 ---
 
 ### 🎯 Key Capabilities
-* **Custom Vanilla SVG Analytics:** Hand-coded horizontal stacked bar chart (domain compliance breakdown) and interactive 4×4 Residual Risk Matrix (Likelihood × Impact) with dynamic hover tooltips—zero external charting libraries.
+* **Custom Vanilla SVG Analytics:** Pure SVG horizontal stacked bar chart (domain compliance breakdown) and interactive 4×4 Residual Risk Matrix (Likelihood × Impact) with dynamic hover tooltips—zero external charting libraries.
 * **Cross-Filtering Architecture:** Clicking any domain pill, SVG bar segment, or risk matrix cell dynamically filters the KPI cards and Control Testing Register.
 * **What-If Remediation Simulator:** One-click scenario toggle previews projected readiness scores and residual risk reduction if all `High` and `Critical` failed controls are remediated.
 * **Offline State Persistence (`localStorage`):** Inline status dropdowns (`Passed`, `In Remediation`, `Failed`, `Not Tested`) and auditor evidence notes persist automatically in the browser without requiring a backend database.
