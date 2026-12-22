@@ -505,6 +505,13 @@
         <h2 class="panel-title">Control Testing Register (<span id="visible-count">0</span> items)</h2>
         <div class="table-controls">
           <input type="search" id="search-input" placeholder="Search ID, control name, or owner..." />
+                    <select id="severity-filter">
+            <option value="ALL">All Severities</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
           <select id="status-filter">
             <option value="ALL">All Statuses</option>
             <option value="Passed">Passed</option>
@@ -577,6 +584,7 @@
     let state = {
       controls: loadControls(),
       selectedDomain: "ALL",
+      selectedSeverity: "ALL",
       selectedStatus: "ALL",
       selectedMatrixCell: null, // { likelihood, impact }
       searchQuery: "",
@@ -824,6 +832,7 @@
 
       const filtered = effectiveControls.filter(c => {
         if (state.selectedDomain !== "ALL" && c.domain !== state.selectedDomain) return false;
+        if (state.selectedSeverity !== "ALL" && c.severity !== state.selectedSeverity) return false;
         if (state.selectedStatus !== "ALL" && c.status !== state.selectedStatus) return false;
         if (state.selectedMatrixCell) {
           if (
@@ -962,12 +971,14 @@
       localStorage.removeItem(DASHBOARD_CONFIG.storageKey);
       state.controls = JSON.parse(JSON.stringify(DASHBOARD_CONFIG.initialControls));
       state.selectedDomain = "ALL";
+      state.selectedSeverity = "ALL"; 
       state.selectedStatus = "ALL";
       state.selectedMatrixCell = null;
       state.searchQuery = "";
       state.simulateCloseHighRisk = false;
       document.getElementById("sim-toggle").checked = false;
       document.getElementById("search-input").value = "";
+      document.getElementById("severity-filter").value = "ALL";
       document.getElementById("status-filter").value = "ALL";
       renderAll();
     });
@@ -983,6 +994,11 @@
       renderTable(getEffectiveControls());
     });
 
+     document.getElementById("severity-filter").addEventListener("change", e => {
+      state.selectedSeverity = e.target.value;
+      renderTable(getEffectiveControls());
+    });
+    
     document.getElementById("status-filter").addEventListener("change", e => {
       state.selectedStatus = e.target.value;
       renderTable(getEffectiveControls());
