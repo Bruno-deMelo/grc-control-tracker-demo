@@ -502,7 +502,7 @@
     <!-- Interactive Control Testing Register -->
     <section class="panel">
       <div class="panel-header">
-        <h2 class="panel-title">Control Testing Register (<span id="visible-count">0</span> items)</h2>
+        <h2 class="panel-title">Control Testing Register (<span id="visible-count">0</span> items)<span id="severity-summary"></h2>
         <div class="table-controls">
           <input type="search" id="search-input" placeholder="Search ID, control name, or owner..." />
                     <select id="severity-filter">
@@ -852,6 +852,14 @@
 
       document.getElementById("visible-count").textContent = filtered.length;
 
+       const sevCounts = ["Critical", "High", "Medium", "Low"]
+        .map(sev => {
+          const count = filtered.filter(c => c.severity === sev).length;
+          return count > 0 ? `${count} ${sev}` : null;
+        })
+        .filter(Boolean)
+        .join(", ");
+      document.getElementById("severity-summary").textContent = sevCounts ? `— ${sevCounts}` : "";
       const statusColors = {
         "Passed": "#10b981",
         "In Remediation": "#f59e0b",
